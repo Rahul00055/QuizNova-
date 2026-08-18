@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizNova | Interactive Quiz Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="background"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="grid"></div></div>
+<header class="navbar">
+  <div class="brand"><div class="brand-icon">Q</div><div><h1>QuizNova</h1><span>SkillCraft Edition</span></div></div>
+  <div class="nav-actions"><button id="themeBtn" class="icon-btn" title="Change theme">☀</button></div>
+</header>
+<main>
+<section id="startScreen" class="screen active">
+  <div class="hero">
+    <div class="hero-badge"><span class="pulse"></span>INTERACTIVE LEARNING EXPERIENCE</div>
+    <h2>Test your knowledge. <span>Level up your skills.</span></h2>
+    <p>Challenge yourself with multiple question formats, real-time scoring and detailed performance insights.</p>
+  </div>
+  <div class="setup-card">
+    <div class="setup-title"><div><span class="small-label">QUIZ CONFIGURATION</span><h3>Build your challenge</h3></div><div class="question-count"><strong id="availableQuestions">12</strong><span>questions</span></div></div>
+    <div class="form-grid">
+      <div class="form-group"><label>Category</label><select id="category"><option value="all">All Categories</option><option value="web">Web Development</option><option value="javascript">JavaScript</option><option value="css">CSS</option><option value="html">HTML</option></select></div>
+      <div class="form-group"><label>Difficulty</label><select id="difficulty"><option value="all">All Levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+      <div class="form-group"><label>Questions</label><select id="questionLimit"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="15">15 Questions</option><option value="all">All Available</option></select></div>
+      <div class="form-group"><label>Time / Question</label><select id="timeLimit"><option value="15">15 Seconds</option><option value="30" selected>30 Seconds</option><option value="60">60 Seconds</option><option value="0">No Timer</option></select></div>
+    </div>
+    <div class="question-types"><span>Question formats:</span><div class="type-pill"><span>◉</span> Single</div><div class="type-pill"><span>☑</span> Multi</div><div class="type-pill"><span>⌨</span> Fill Blank</div><div class="type-pill"><span>✓</span> True / False</div></div>
+    <button id="startBtn" class="primary-btn"><span>Start Challenge</span><span class="arrow">→</span></button>
+  </div>
+  <div class="feature-row">
+    <div class="feature"><div class="feature-icon">⚡</div><div><strong>Live Feedback</strong><span>Instant answer validation</span></div></div>
+    <div class="feature"><div class="feature-icon">◈</div><div><strong>Smart Analytics</strong><span>Detailed performance report</span></div></div>
+    <div class="feature"><div class="feature-icon">♢</div><div><strong>Multiple Formats</strong><span>More than traditional MCQs</span></div></div>
+  </div>
+</section>
+
+<section id="quizScreen" class="screen">
+  <div class="quiz-topbar">
+    <div><span class="small-label">CURRENT CHALLENGE</span><div class="question-number">Question <strong id="currentQuestion">1</strong><span>/</span><span id="totalQuestions">10</span></div></div>
+    <div class="timer-container"><div class="timer-ring"><span id="timer">30</span></div><div><span class="timer-label">TIME LEFT</span><strong id="timerText">30 sec</strong></div></div>
+  </div>
+  <div class="progress-container"><div class="progress-info"><span>Quiz Progress</span><span id="progressPercent">10%</span></div><div class="progress-bar"><div id="progressFill"></div></div></div>
+  <div class="quiz-layout">
+    <aside class="question-map"><div class="map-title"><span>QUESTION MAP</span><small id="mapAnswered">0 answered</small></div><div id="questionMap"></div><div class="map-legend"><div><span class="legend current"></span>Current</div><div><span class="legend answered"></span>Answered</div><div><span class="legend unanswered"></span>Unanswered</div></div></aside>
+    <div class="quiz-card">
+      <div class="question-meta"><span id="questionType" class="question-type">SINGLE SELECT</span><span id="difficultyBadge" class="difficulty-badge">MEDIUM</span></div>
+      <h2 id="questionText">Question goes here</h2>
+      <p id="questionInstruction" class="instruction"></p>
+      <div id="answerArea"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div class="quiz-actions"><button id="prevBtn" class="secondary-btn">← Previous</button><button id="nextBtn" class="primary-btn small">Next →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultScreen" class="screen">
+  <div class="result-header"><div class="result-icon"><span>✓</span></div><span class="small-label">CHALLENGE COMPLETE</span><h2 id="resultTitle">Excellent work!</h2><p>Here's your performance breakdown.</p></div>
+  <div class="score-card">
+    <div class="score-circle"><svg viewBox="0 0 120 120"><circle class="circle-bg" cx="60" cy="60" r="52"></circle><circle id="scoreProgress" class="circle-progress" cx="60" cy="60" r="52"></circle></svg><div class="score-value"><strong id="scorePercentage">0%</strong><span>Score</span></div></div>
+    <div class="score-info"><span class="small-label">YOUR RESULT</span><h3><span id="correctAnswers">0</span> / <span id="resultTotal">10</span> Correct</h3><div class="grade" id="grade">A+</div><p id="resultMessage">Outstanding performance!</p></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon correct">✓</span><span class="stat-number" id="correctStat">0</span><span class="stat-label">Correct</span></div>
+    <div class="stat-card"><span class="stat-icon wrong">×</span><span class="stat-number" id="wrongStat">0</span><span class="stat-label">Incorrect</span></div>
+    <div class="stat-card"><span class="stat-icon skipped">−</span><span class="stat-number" id="skippedStat">0</span><span class="stat-label">Skipped</span></div>
+    <div class="stat-card"><span class="stat-icon time">◷</span><span class="stat-number" id="timeStat">0s</span><span class="stat-label">Time Used</span></div>
+  </div>
+  <div class="review-card"><div class="review-header"><div><span class="small-label">ANSWER REVIEW</span><h3>See what you answered</h3></div></div><div id="reviewList"></div></div>
+  <div class="result-actions"><button id="restartBtn" class="primary-btn">Try Again →</button><button id="homeBtn" class="secondary-btn">Back to Home</button></div>
+</section>
+</main>
+<footer><span>QUIZNOVA</span><span>Built for SkillCraft Technology Internship</span><span>Web Development Project</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
